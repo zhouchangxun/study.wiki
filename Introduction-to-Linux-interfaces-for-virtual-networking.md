@@ -114,8 +114,9 @@ VXLAN is typically deployed in data centers on virtualized hosts, which may be s
 Typical VXLAN deployment
 
 Here's how to use VXLAN:
-
+```
 # ip link add vx0 type vxlan id 100 local 1.1.1.1 remote 2.2.2.2 dev eth0 dstport 4789
+```
 For reference, you can read the [VXLAN kernel documentation](https://www.kernel.org/doc/Documentation/networking/vxlan.txt) or [this VXLAN introduction](https://vincent.bernat.ch/en/blog/2017-vxlan-linux).
 
 MACVLAN
@@ -200,8 +201,9 @@ MACVTAP/IPVTAP instance
 Typically, MACVLAN/IPVLAN is used to make both the guest and the host show up directly on the switch to which the host is connected. The difference between MACVTAP and IPVTAP is same as with MACVLAN/IPVLAN.
 
 Here's how to create a MACVTAP instance:
-
+```
 # ip link add link eth0 name macvtap0 type macvtap
+```
 MACsec
 MACsec (Media Access Control Security) is an IEEE standard for security in wired Ethernet LANs. Similar to IPsec, as a layer 2 specification, MACsec can protect not only IP traffic but also ARP, neighbor discovery, and DHCP. The MACsec headers look like this:
 
@@ -242,8 +244,9 @@ For more CAN protocol information, please refer to the [kernel CAN documentation
 Use a VCAN when you want to test a CAN protocol implementation on the local host.
 
 Here's how to create a VCAN:
-
+```
 # ip link add dev vcan1 type vcan
+```
 VXCAN
 Similar to the VETH driver, a VXCAN (Virtual CAN tunnel) implements a local CAN traffic tunnel between two VCAN network devices. When you create a VXCAN instance, two VXCAN devices are created as a pair. When one end receives the packet, the packet appears on the device's pair and vice versa. VXCAN can be used for cross-namespace communication.
 
@@ -267,8 +270,9 @@ For more details, please see the [IPOIB kernel documentation](https://www.kernel
 Use an IPOIB device when you have an IB device and want to communicate with a remote host via IP.
 
 Here's how to create an IPOIB device:
-
+```
 # ip link add ib0 name ipoib0 type ipoib pkey IB_PKEY mode connected
+```
 NLMON
 NLMON is a Netlink monitor device.
 
@@ -333,9 +337,10 @@ To load XDP BPF or tc BPF programs:
 # ip link set dev sim0 xdpoffload obj prog.o
 ```
 To add VFs for SR-IOV testing:
-
+```
 # echo 3 > /sys/class/net/sim0/device/sriov_numvfs
 # ip link set sim0 vf 0 mac 
+```
 To change the vf numbers, you need to disable them completely first:
 ```
 # echo 0 > /sys/class/net/sim0/device/sriov_numvfs
